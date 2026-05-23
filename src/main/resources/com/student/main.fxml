@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.student.controller.MainController"
+            style="-fx-background-color: #f5f6fa;">
+
+    <!-- ── TOP: Title Bar ──────────────────────────────────────────────────── -->
+    <top>
+        <VBox style="-fx-background-color: #f4a261; -fx-padding: 16 24 16 24;">
+            <Label text="🎓 Student Record Management System"
+                   style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+            <Label text="Connected to Supabase PostgreSQL"
+                   style="-fx-text-fill: #fff3e8; -fx-font-size: 12px;"/>
+        </VBox>
+    </top>
+
+    <!-- ── CENTER: Form + Table ────────────────────────────────────────────── -->
+    <center>
+        <VBox spacing="16" style="-fx-padding: 20;">
+
+            <!-- Input Form Card -->
+            <VBox spacing="12"
+                  style="-fx-background-color: white;
+                         -fx-padding: 20;
+                         -fx-background-radius: 8;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+
+                <Label text="Student Information"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #f4a261;"/>
+
+                <GridPane hgap="16" vgap="10">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="80" prefWidth="100"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="80" prefWidth="100"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <!-- Row 0: Name + Course -->
+                    <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                    <TextField fx:id="txtName" promptText="Enter student name"
+                               GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Course:" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                    <TextField fx:id="txtCourse" promptText="e.g. BSIT, BSCS"
+                               GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <!-- Row 1: Year Level -->
+                    <Label text="Year Level:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                           style="-fx-font-weight: bold; -fx-text-fill: #555;"/>
+                    <ChoiceBox fx:id="cbYear" maxWidth="200"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Action Buttons -->
+            <HBox spacing="10">
+                <Button fx:id="btnAdd" text="+ Add Student"
+                        onAction="#addStudent"
+                        style="-fx-background-color: #2ecc71; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+                <Button fx:id="btnUpdate" text="Update"
+                        onAction="#updateStudent"
+                        style="-fx-background-color: #f1c40f; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+                <Button fx:id="btnDelete" text="Delete"
+                        onAction="#deleteStudent"
+                        style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+                <Button fx:id="btnClear" text="Clear"
+                        onAction="#clearFields"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnAbout" text="About"
+                        onAction="#openAbout"
+                        style="-fx-background-color: #f4a261; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6;
+                               -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- TableView Card -->
+            <VBox spacing="8" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white;
+                         -fx-padding: 16;
+                         -fx-background-radius: 8;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+
+                <Label text="Student Records"
+                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #f4a261;"/>
+
+                <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                           style="-fx-background-radius: 6; -fx-border-radius: 6;">
+                    <columns>
+                        <TableColumn fx:id="colId"     text="ID"         prefWidth="60"/>
+                        <TableColumn fx:id="colName"   text="Name"       prefWidth="220"/>
+                        <TableColumn fx:id="colCourse" text="Course"     prefWidth="180"/>
+                        <TableColumn fx:id="colYear"   text="Year Level" prefWidth="140"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="No student records found. Add one above!"
+                               style="-fx-text-fill: #aaa; -fx-font-style: italic;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- ── BOTTOM: Status Bar ──────────────────────────────────────────────── -->
+    <bottom>
+        <HBox style="-fx-background-color: #ecf0f1; -fx-padding: 6 16; -fx-border-color: #dce1e7;
+                     -fx-border-width: 1 0 0 0;">
+            <Label fx:id="lblStatus" text="Initializing..."
+                   style="-fx-text-fill: #555; -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
